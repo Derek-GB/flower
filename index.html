@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brote</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background-color: #E6D3C1;
+      color: #4A3428;
+      overflow: hidden;
+    }
+
+    .container {
+      position: relative;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+      z-index: 2;
+    }
+
+    .flower-wrapper {
+      width: 80%;
+      max-width: 280px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .flower-wrapper img {
+      width: 100%;
+      height: auto;
+    }
+
+    .flower-name {
+      margin-top: 12px;
+      font-size: 1rem;
+      font-weight: 500;
+      color: #6B4F3A;
+    }
+
+    /* ---------- VIENTO ---------- */
+
+    .wind-layer {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .wind {
+      position: absolute;
+      top: 10%;
+      width: 40px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(180, 215, 230, 0.35);
+      filter: blur(1px);
+      animation: windMove linear infinite;
+    }
+
+    @keyframes windMove {
+      from {
+        transform: translateX(110vw);
+        opacity: 0;
+      }
+      10% {
+        opacity: 0.4;
+      }
+      90% {
+        opacity: 0.4;
+      }
+      to {
+        transform: translateX(-120vw);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Capa de viento -->
+  <div class="wind-layer" id="windLayer"></div>
+
+  <main class="container">
+    <div class="flower-wrapper">
+      <img id="flowerImage" src="https://i.pinimg.com/originals/e7/72/b3/e772b3d571574c918163db7650bf5f3f.gif" alt="Brote">
+    </div>
+
+    <div class="flower-name">
+      <span id="flowerName">Aquí estoy</span>
+    </div>
+  </main>
+
+  <script>
+    const flowerImage = document.getElementById("flowerImage");
+    const flowerName = document.getElementById("flowerName");
+
+    // Corte: 6/1/2026 a las 10:00 (hora local)
+    const cutoffDate = new Date(2026, 0, 6, 10, 0, 0);
+    const now = new Date();
+
+    if (now >= cutoffDate) {
+      flowerImage.src = "https://i.pinimg.com/originals/f9/f9/62/f9f962edd7da50c5d102bf0f5ce595b6.gif";
+      flowerName.textContent = "Todavía estoy aquí";
+    }
+
+    /* --------- Generador de viento --------- */
+
+    const windLayer = document.getElementById("windLayer");
+
+    function createWind() {
+      const wind = document.createElement("div");
+      wind.className = "wind";
+
+      const top = Math.random() * 80 + 5; // % vertical
+      const duration = Math.random() * 6 + 8; // 8–14s
+      const size = Math.random() * 30 + 30; // ancho variable
+
+      wind.style.top = `${top}%`;
+      wind.style.width = `${size}px`;
+      wind.style.animationDuration = `${duration}s`;
+
+      windLayer.appendChild(wind);
+
+      setTimeout(() => {
+        wind.remove();
+      }, duration * 1000);
+    }
+
+    // Crear viento de forma espaciada
+    setInterval(createWind, 1800);
+  </script>
+
+</body>
+</html>
